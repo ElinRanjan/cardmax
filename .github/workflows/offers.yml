@@ -1,0 +1,35 @@
+name: Refresh Doctor of Credit headlines
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python refresh_offers.py
+        if: github.event_name != 'push'
+      - if: github.event_name != 'push'
+        run: |
+          git config user.name 'CardMax feed bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add offers.json
+          git diff --cached --quiet || (git commit -m 'Refresh offer headlines' && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
