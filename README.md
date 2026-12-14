@@ -1,2 +1,1 @@
-# CardMax
-Upload these files to the repository root. Enable Pages from main / (root). The app shell works offline after first successful load; external merchant lookups need internet. Public repository: do not commit private records. Local browser data does not automatically migrate from file URLs.
+CardMax v7. Replace repository root files with these files. Keep the same GitHub Pages URL. Existing local storage key is unchanged. Export a backup first. BofA promotional base 2% until estimated April 1, 2027; grocery/wholesale and post-cap assumptions require confirmation.
