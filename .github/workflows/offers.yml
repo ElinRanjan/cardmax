@@ -1,10 +1,10 @@
 name: Refresh Doctor of Credit headlines
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
   schedule:
     - cron: '17 * * * *'
+  push:
+    branches: [main]
 permissions:
   contents: write
 jobs:
