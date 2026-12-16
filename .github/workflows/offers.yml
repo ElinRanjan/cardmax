@@ -4,7 +4,7 @@ name: Refresh Doctor of Credit headlines
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17,47 * * * *'
   push:
     branches: [main]
 
